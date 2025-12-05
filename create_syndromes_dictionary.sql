@@ -1,0 +1,86 @@
+-- add_missing_diagnoses.sql
+-- Добавление недостающих диагнозов в словарь
+
+INSERT INTO ecg_diagnosis_dictionary (diagnosis_code, snomed_code, english_name, russian_name, variants) VALUES
+-- Новые диагнозы из предоставленного списка
+('1AVB', '270492004', '1 degree atrioventricular block', 'Атриовентрикулярная блокада I степени', '1st degree av block,av block 1'),
+('2AVB', '195042002', '2 degree atrioventricular block', 'Атриовентрикулярная блокада II степени', '2nd degree av block,av block 2'),
+('2AVB1', '54016002', '2 degree atrioventricular block(Type one)', 'Атриовентрикулярная блокада II степени (тип I, Венькебаха)', 'wenckebach,mobitz type 1'),
+('2AVB2', '28189009', '2 degree atrioventricular block(Type two)', 'Атриовентрикулярная блокада II степени (тип II, Мобитц)', 'mobitz type 2'),
+('3AVB', '27885002', '3 degree atrioventricular block', 'Атриовентрикулярная блокада III степени (полная)', '3rd degree av block,complete av block'),
+('ABI', '251173003', 'atrial bigeminy', 'Предсердная бигеминия', 'atrial bigeminy'),
+('AFL', '164890007', 'Atrial flutter', 'Трепетание предсердий', 'atrial flutter,flutter'),
+('APB', '284470004', 'atrial premature beats', 'Предсердные экстрасистолы', 'premature atrial beats,pac'),
+('AQW', '164917005', 'abnormal Q wave', 'Патологический зубец Q', 'abnormal q wave,pathological q wave'),
+('AVB', '233917008', 'Atrioventricular block', 'Атриовентрикулярная блокада', 'av block'),
+('AVNRT', '233896004', 'Atrioventricular Node Reentrant Tachycardia', 'Атриовентрикулярная узловая реципрокная тахикардия (АВУРТ)', 'avnrt,av nodal reentrant tachycardia'),
+('AVRT', '233897008', 'Atrioventricular Reentrant Tachycardia', 'Атриовентрикулярная реципрокная тахикардия (АВРТ)', 'avrt,av reentrant tachycardia'),
+('BRADY', '426177001', 'Bradycardia', 'Брадикардия', 'bradycardia'),
+('CADH', '53741008', 'Coronary artery disease with hypertension', 'Ишемическая болезнь сердца с гипертонией', 'coronary artery disease with hypertension'),
+('CCR', '251199005', 'countercolockwise rotation', 'Ротация сердца против часовой стрелки', 'counterclockwise rotation'),
+('CHF', '84114007', 'Cardiomyopathy / Heart failure', 'Кардиомиопатия / Сердечная недостаточность', 'heart failure,congestive heart failure,cardiomyopathy'),
+('CR', '251198002', 'colockwise rotation', 'Ротация сердца по часовой стрелке', 'clockwise rotation'),
+('DYS', '698247007', 'Dysrhythmia', 'Дисритмия', 'dysrhythmia,arrhythmia'),
+('FQRS', '164942001', 'fQRS Wave', 'Фрагментированный комплекс QRS', 'fragmented qrs,fqrs'),
+('IDC', '698252002', 'Interior differences conduction', 'Нарушение внутрисердечной проводимости', 'intracardiac conduction disturbance'),
+('ISCH', '698247007', 'Ischemia', 'Ишемия', 'ischemia,ischemic'),
+('ISR', '427419006', 'Irregular sinus rhythm', 'Нерегулярный синусовый ритм', 'irregular sinus rhythm'),
+('IVB', '698252002', 'Intraventricular block', 'Внутрижелудочковая блокада', 'intraventricular block'),
+('JEB', '426995002', 'junctional escape beat', 'Узловой (атриовентрикулярный) побеговый комплекс', 'junctional escape beat'),
+('JPT', '251164006', 'junctional premature beat', 'Узловая экстрасистола', 'junctional premature beat'),
+('LBBBB', '164909002', 'left back bundle branch block', 'Блокада задней ветви левой ножки пучка Гиса', 'left posterior fascicular block'),
+('LFBBB', '164909002', 'left front bundle branch block', 'Блокада передней ветви левой ножки пучка Гиса', 'left anterior fascicular block'),
+('LVQRSAL', '251146004', 'lower voltage QRS in all lead', 'Низковольтный QRS во всех отведениях', 'low voltage qrs in all leads'),
+('LVQRSCL', '251148003', 'lower voltage QRS in chest lead', 'Низковольтный QRS в грудных отведениях', 'low voltage qrs in chest leads'),
+('LVQRSLL', '251147008', 'lower voltage QRS in limb lead', 'Низковольтный QRS в стандартных отведениях', 'low voltage qrs in limb leads'),
+('MH', '55827005', 'Myocardial hypertrophy', 'Гипертрофия миокарда', 'myocardial hypertrophy'),
+('MIBW', '164865005', 'myocardial infraction in back wall', 'Инфаркт миокарда задней стенки', 'posterior wall myocardial infarction'),
+('MIFW', '164865005', 'Myocardial infgraction in the front wall', 'Инфаркт миокарда передней стенки', 'anterior wall myocardial infarction'),
+('MILW', '164865005', 'Myocardial infraction in the lower wall', 'Инфаркт миокарда нижней стенки', 'inferior wall myocardial infarction'),
+('MISW', '164865005', 'Myocardial infraction in the side wall', 'Инфаркт миокарда боковой стенки', 'lateral wall myocardial infarction'),
+('MSC', '74964007', 'Miscellaneous', 'Разное - буквально медицинский термин', 'miscellaneous,other'),
+('NORM', '164909002', 'Healthy controls', 'Здоровое сердце', 'normal,healthy,control'),
+('PAC', '284470004', 'Premature atrial contraction', 'Преждевременное сокращение предсердий', 'premature atrial contraction,pac'),
+('PMI', '399211009', 'Prior myocardial infarction', 'Перенесённый инфаркт миокарда', 'prior myocardial infarction,old mi'),
+('PRIE', '164947007', 'PR interval extension', 'Удлинение интервала PR', 'pr interval prolongation'),
+('PWC', '164912004', 'P wave Change', 'Изменения зубца P', 'p wave changes'),
+('QTIE', '111975006', 'QT interval extension', 'Удлинение интервала QT', 'qt interval prolongation,long qt'),
+('RAH', '446358003', 'right atrial hypertrophy', 'Гипертрофия правого предсердия', 'right atrial hypertrophy'),
+('SA', '427393009', 'Sinus Irregularity', 'Нерегулярный синусовый ритм', 'sinus irregularity'),
+('SAAWR', '195101003', 'Sinus Atrium to Atrial Wandering Rhythm', 'Блуждающий ритм из синусно-предсердного соединения', 'wandering atrial pacemaker'),
+('SNDF', '698247007', 'Sinus node dysfunction', 'Дисфункция синусового узла', 'sick sinus syndrome'),
+('STDD', '429622005', 'ST drop down', 'Депрессия сегмента ST', 'st depression'),
+('STTC', '164931005', 'ST-T Change', 'Изменения ST/T (ишемический тип)', 'st-t changes,st-t abnormality'),
+('STTU', '164931005', 'ST tilt up', 'Косовосходящая депрессия ST', 'upsloping st depression'),
+('SVECT', '284470004', 'Supraventricular ectopy', 'Наджелудочковые экстрасистолы', 'supraventricular ectopy'),
+('TACHY', '11092001', 'Tachycardia', 'Тахикардия', 'tachycardia'),
+('TIA', '266257000', 'Transient ischemic attack (angina pectoris)', 'Преходящая ишемическая атака (стенокардия)', 'transient ischemic attack,angina'),
+('TWC', '164934002', 'T wave Change', 'Изменения зубца T', 't wave changes'),
+('TWO', '59931005', 'T wave opposite', 'Инверсия зубца T', 't wave inversion'),
+('UW', '164937009', 'U wave', 'Зубец U', 'u wave'),
+('VB', '11157007', 'ventricular bigeminy', 'Желудочковая бигеминия', 'ventricular bigeminy'),
+('VEB', '75532003', 'ventricular escape beat', 'Желудочковый побеговый комплекс', 'ventricular escape beat'),
+('VET', '251180001', 'ventricular escape trigeminy', 'Желудочковая тригеминия', 'ventricular trigeminy'),
+('VFW', '13640000', 'ventricular fusion wave', 'Слияние желудочковых комплексов (фузионный комплекс)', 'fusion beat'),
+('VHD', '368009', 'Valvular heart disease', 'Поражение клапанов сердца', 'valvular heart disease'),
+('VPB', '17338001', 'ventricular premature beat', 'Желудочковая экстрасистола', 'ventricular premature beat,pvc'),
+('VPE', '195060002', 'ventricular preexcitation', 'Преждевременное возбуждение желудочков', 'ventricular preexcitation'),
+
+-- Обновляем существующие записи если нужно
+ON CONFLICT (diagnosis_code) DO UPDATE SET
+    snomed_code = EXCLUDED.snomed_code,
+    english_name = EXCLUDED.english_name,
+    russian_name = EXCLUDED.russian_name,
+    variants = EXCLUDED.variants;
+
+-- Проверяем добавленные диагнозы
+SELECT 'Добавлено/обновлено диагнозов: ' || COUNT(*) as result
+FROM ecg_diagnosis_dictionary
+WHERE diagnosis_code IN (
+    '1AVB','2AVB','2AVB1','2AVB2','3AVB','ABI','AFL','APB','AQW','AVB','AVNRT','AVRT',
+    'BRADY','CADH','CCR','CHF','CR','DYS','FQRS','IDC','ISCH','ISR','IVB','JEB','JPT',
+    'LBBBB','LFBBB','LVQRSAL','LVQRSCL','LVQRSLL','MH','MIBW','MIFW','MILW','MISW',
+    'MSC','NORM','PAC','PMI','PRIE','PWC','QTIE','RAH','SA','SAAWR','SNDF','STDD',
+    'STTC','STTU','SVECT','TACHY','TIA','TWC','TWO','UW','VB','VEB','VET','VFW',
+    'VHD','VPB','VPE'
+);
